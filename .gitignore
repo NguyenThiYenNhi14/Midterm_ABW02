@@ -1,0 +1,18 @@
+# node modules
+node_modules/
+
+# angular build
+dist/
+.angular/
+
+# environment
+.env
+
+# logs
+npm-debug.log*
+
+# vscode
+.vscode/
+
+# OS
+.DS_Store
