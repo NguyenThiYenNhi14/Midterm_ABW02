@@ -1,0 +1,17 @@
+<footer class="footer-bar">
+
+  <!-- RIGHT: Welcome / Login -->
+  <div class="welcome">
+    <ng-container *ngIf="auth.isLoggedIn(); else loginBtn">
+      <img src="https://cdn-icons-png.flaticon.com/512/1077/1077114.png" alt="user" class="user-icon" />
+      <span class="welcome-text">Welcome, <strong>{{ auth.getUser()?.name }}</strong></span>
+      <button class="btn-logout" (click)="logout()">
+        <img src="https://cdn-icons-png.flaticon.com/512/1828/1828479.png" alt="logout" class="logout-icon" />
+      </button>
+    </ng-container>
+    <ng-template #loginBtn>
+      <a routerLink="/login" class="btn-login">Login</a>
+    </ng-template>
+  </div>
+
+</footer>

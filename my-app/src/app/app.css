@@ -1,0 +1,103 @@
+/* ═══════════════════════════════════════════
+   APP.CSS — Global layout
+   C  = top navbar     (full width, sticky 64px)
+   D  = main content   (flex:1, scrollable)
+   A  = RIGHT sidebar  (fixed 130px, marquee)
+   B  = bottom navbar  (full width, 48px)
+═══════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── CSS Variables — dùng chung toàn app ── */
+:root {
+  --teal:      #3dbfb0;
+  --teal-dark: #2a9d8f;
+  --coral:     #f4845f;
+  --bg:        #f5f0eb;
+  --text:      #1a1a1a;
+  --white:     #ffffff;
+
+  --navbar-h:  64px;
+  --footer-h:  48px;
+  --sidebar-w: 130px;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ── APP LAYOUT: cột dọc chiếm toàn màn hình ── */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;          /* khóa đúng 100vh, không scroll toàn trang */
+  overflow: hidden;
+}
+
+/* Part C — navbar trên */
+app-navbar,
+.app-navbar {
+  flex-shrink: 0;
+  height: var(--navbar-h);
+}
+
+/* ── MIDDLE ROW: D bên trái + A bên phải ── */
+.app-body {
+  display: flex;
+  flex-direction: row;    /* D | A nằm ngang */
+  flex: 1;
+  min-height: 0;          /* quan trọng: cho phép children scroll */
+  overflow: hidden;
+}
+
+/* PART D — nội dung chính, cuộn độc lập */
+.part-d {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  background: var(--white);
+}
+
+/* PART A — sidebar phải, cố định chiều rộng */
+.part-a {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  height: 100%;           /* chiếm hết chiều cao app-body */
+  overflow: hidden;
+  background: var(--bg);
+  border-left: 1px solid #e2ddd8;
+  position: relative;
+}
+
+/* app-marquee bên trong part-a cũng cần 100% height */
+.part-a app-marquee {
+  display: block;
+  height: 100%;
+}
+
+/* Part B — footer dưới */
+app-narbar1,
+.app-narbar1 {
+  flex-shrink: 0;
+  height: var(--footer-h);
+}
+
+/* ── Scrollbar ── */
+.part-d::-webkit-scrollbar       { width: 4px; }
+.part-d::-webkit-scrollbar-track { background: #f0ebe6; }
+.part-d::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 2px; }
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .part-a { display: none; }
+}

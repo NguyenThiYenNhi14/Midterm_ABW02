@@ -1,0 +1,130 @@
+<div class="rev-page">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <div class="header-title">
+      <img src="https://api.iconify.design/lucide/bar-chart-2.svg?color=%233dbfb0" width="26" height="26" alt="">
+      <h1>Revenue Statistics</h1>
+      <span class="header-sub">Employee only</span>
+    </div>
+    <p>Paid orders aggregated by month</p>
+  </div>
+
+  <!-- ACCESS DENIED -->
+  <div class="access-denied" *ngIf="!isEmployee">
+    <img src="https://api.iconify.design/lucide/lock.svg?color=%23f4845f" width="48" height="48" alt="">
+    <h3>Access Denied</h3>
+    <p>Only logged-in employees can view revenue statistics.</p>
+    <a routerLink="/login" class="btn-login-link">
+      <img src="https://api.iconify.design/lucide/log-in.svg?color=%23fff" width="14" height="14" alt="">
+      Login as Employee
+    </a>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <ng-container *ngIf="isEmployee">
+
+    <!-- CONTROLS -->
+    <div class="controls-bar">
+      <img src="https://api.iconify.design/lucide/calendar.svg?color=%233dbfb0" width="16" height="16" alt="">
+      <span class="ctrl-label">Year:</span>
+      <select [(ngModel)]="selectedYear" (change)="loadRevenue()" class="year-select">
+        <option *ngFor="let y of years" [value]="y">{{ y }}</option>
+      </select>
+      <div class="total-badge">
+        <img src="https://api.iconify.design/lucide/banknote.svg?color=%23fff" width="14" height="14" alt="">
+        Total: ${{ totalRevenue | number }}
+      </div>
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading-wrap" *ngIf="loading">
+      <img src="https://api.iconify.design/lucide/loader.svg?color=%233dbfb0" width="24" height="24" alt="" class="spin">
+      Loading data...
+    </div>
+
+    <ng-container *ngIf="!loading">
+
+      <!-- STATS CARDS -->
+      <div class="stats-row" *ngIf="revenueData.length > 0">
+        <div class="stat-card">
+          <img src="https://api.iconify.design/lucide/trending-up.svg?color=%233dbfb0" width="20" height="20" alt="">
+          <div class="stat-val">${{ totalRevenue | number }}</div>
+          <div class="stat-label">Total Revenue {{ selectedYear }}</div>
+        </div>
+        <div class="stat-card">
+          <img src="https://api.iconify.design/lucide/calendar-days.svg?color=%23f4845f" width="20" height="20" alt="">
+          <div class="stat-val">{{ revenueData.length }}</div>
+          <div class="stat-label">Active Months</div>
+        </div>
+        <div class="stat-card">
+          <img src="https://api.iconify.design/lucide/divide.svg?color=%239b8ec4" width="20" height="20" alt="">
+          <div class="stat-val">${{ avgRevenue | number:'1.0-0' }}</div>
+          <div class="stat-label">Avg / Month</div>
+        </div>
+      </div>
+
+      <!-- BAR CHART -->
+      <div class="chart-card" *ngIf="revenueData.length > 0">
+        <div class="chart-title">
+          <img src="https://api.iconify.design/lucide/bar-chart.svg?color=%233dbfb0" width="14" height="14" alt="">
+          Monthly Revenue — {{ selectedYear }}
+        </div>
+        <div class="bar-chart">
+          <div class="bar-group" *ngFor="let d of allMonths">
+            <div class="bar-wrap">
+              <div class="bar-value" *ngIf="d.total > 0">${{ d.total | number:'1.0-0' }}</div>
+              <div class="bar-value empty-val" *ngIf="d.total === 0">—</div>
+              <div class="bar"
+                   [style.height.px]="getBarHeight(d.total)"
+                   [class.bar-active]="d.total > 0"
+                   [class.bar-peak]="d.total === totalRevenue && revenueData.length === 1 || d.total === getMaxRevenue()">
+              </div>
+            </div>
+            <div class="bar-label">{{ d.month }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NO DATA -->
+      <div class="empty-state" *ngIf="revenueData.length === 0">
+        <img src="https://api.iconify.design/lucide/inbox.svg?color=%23ccc" width="48" height="48" alt="">
+        <p>No paid orders found for {{ selectedYear }}</p>
+      </div>
+
+      <!-- TABLE -->
+      <div class="data-table" *ngIf="revenueData.length > 0">
+        <div class="table-header">
+          <img src="https://api.iconify.design/lucide/table.svg?color=%233dbfb0" width="14" height="14" alt="">
+          Breakdown by Month
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Month</th>
+              <th>Year</th>
+              <th>Revenue</th>
+              <th>Share</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let d of revenueData; let i = index">
+              <td class="td-rank">{{ i + 1 }}</td>
+              <td>{{ getMonthName(d._id.month) }}</td>
+              <td>{{ d._id.year }}</td>
+              <td class="amount">${{ d.total | number }}</td>
+              <td>
+                <div class="share-bar-wrap">
+                  <div class="share-bar" [style.width.%]="getShare(d.total)"></div>
+                  <span>{{ getShare(d.total) | number:'1.0-0' }}%</span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </ng-container>
+  </ng-container>
+</div>

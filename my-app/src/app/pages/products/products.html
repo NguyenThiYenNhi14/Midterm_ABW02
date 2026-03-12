@@ -1,0 +1,110 @@
+<div class="shopping-page">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <div class="header-title">
+      <img src="https://api.iconify.design/lucide/shopping-bag.svg?color=%233dbfb0" width="28" height="28" alt="">
+      <h1>Shop</h1>
+      <span class="header-sub">Discover amazing products</span>
+    </div>
+  </div>
+
+  <!-- SEARCH BAR -->
+  <div class="search-bar">
+    <img src="https://api.iconify.design/lucide/sliders-horizontal.svg?color=%233dbfb0" width="16" height="16" alt="">
+
+    <!-- Q9: Keyword search -->
+    <div class="input-wrap input-wrap-keyword">
+      <img src="https://api.iconify.design/lucide/search.svg?color=%23aaa" width="14" height="14" alt="">
+      <input type="text" [(ngModel)]="keyword" placeholder="Name or style..." class="price-input keyword-input" />
+    </div>
+
+    <div class="search-divider"></div>
+
+    <!-- Q9: Category dropdown -->
+    <div class="input-wrap">
+      <img src="https://api.iconify.design/lucide/tag.svg?color=%23aaa" width="14" height="14" alt="">
+      <select [(ngModel)]="selectedCategory" class="price-input category-select">
+        <option value="">All Categories</option>
+        <option *ngFor="let cat of categories" [value]="cat.name">{{ cat.name }}</option>
+      </select>
+    </div>
+
+    <div class="search-divider"></div>
+
+    <!-- Q8: Price range -->
+    <span class="search-label">Price:</span>
+    <div class="input-wrap">
+      <img src="https://api.iconify.design/lucide/dollar-sign.svg?color=%23aaa" width="14" height="14" alt="">
+      <input type="number" [(ngModel)]="minPrice" placeholder="Min" class="price-input" />
+    </div>
+    <span class="dash">—</span>
+    <div class="input-wrap">
+      <img src="https://api.iconify.design/lucide/dollar-sign.svg?color=%23aaa" width="14" height="14" alt="">
+      <input type="number" [(ngModel)]="maxPrice" placeholder="Max" class="price-input" />
+    </div>
+
+    <button class="btn-search" (click)="search()">
+      <img src="https://api.iconify.design/lucide/search.svg?color=%23fff" width="14" height="14" alt="">
+      Search
+    </button>
+    <button class="btn-clear" (click)="clearSearch()">
+      <img src="https://api.iconify.design/lucide/x.svg?color=%23666" width="14" height="14" alt="">
+      Clear
+    </button>
+  </div>
+
+  <!-- TOAST -->
+  <div class="cl-alert cl-alert-success" *ngIf="toast">
+    <img src="https://api.iconify.design/lucide/check-circle.svg?color=%232a9d8f" width="14" height="14" alt="">
+    {{ toast }}
+  </div>
+
+  <!-- PRODUCTS GRID -->
+  <div class="products-grid">
+    <div class="product-card" *ngFor="let p of filtered">
+      <div class="product-img">
+        <img *ngIf="p.fashion_image"
+             [src]="p.fashion_image"
+             [alt]="p.fashion_subject"
+             style="width:100%;height:100%;object-fit:cover;"
+             (error)="p.fashion_image = null" />
+        <div class="img-placeholder" *ngIf="!p.fashion_image">
+          <img src="https://api.iconify.design/lucide/image.svg?color=%23ffffff80" width="40" height="40" alt="">
+        </div>
+      </div>
+
+      <div class="product-info">
+        <div class="product-name">{{ p.fashion_subject }}</div>
+
+        <div class="product-style" *ngIf="p.style">
+          <img src="https://api.iconify.design/lucide/tag.svg?color=%233dbfb0" width="11" height="11" alt="">
+          {{ p.style }}
+        </div>
+
+        <div class="product-bottom">
+          <div class="product-price">
+            <img src="https://api.iconify.design/lucide/banknote.svg?color=%23f4845f" width="14" height="14" alt="">
+            ${{ p.price | number }}
+          </div>
+          <div class="product-stock" *ngIf="p.stock != null">
+            <img src="https://api.iconify.design/lucide/package.svg?color=%23aaa" width="11" height="11" alt="">
+            {{ p.stock }}
+          </div>
+        </div>
+
+        <button class="btn-buy" (click)="addToOrder(p)">
+          <img src="https://api.iconify.design/lucide/shopping-cart.svg?color=%23fff" width="14" height="14" alt="">
+          Buy
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMPTY STATE -->
+  <div class="empty" *ngIf="filtered.length === 0">
+    <img src="https://api.iconify.design/lucide/package-search.svg?color=%23ccc" width="48" height="48" alt="">
+    <p>No products found.</p>
+  </div>
+
+</div>

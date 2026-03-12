@@ -1,0 +1,219 @@
+/* ════════════════════════════════
+   NAVBAR1 — Part B (Footer Bar)
+   ════════════════════════════════ */
+
+.footer-bar {
+  background: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 36px;
+  height: 48px;
+  position: relative;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+/* Animated top accent line */
+.footer-bar::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    var(--teal, #3dbfb0),
+    var(--coral, #f4845f),
+    var(--teal, #3dbfb0),
+    transparent
+  );
+  background-size: 300%;
+  animation: footerLine 6s linear infinite;
+}
+@keyframes footerLine {
+  0%   { background-position: 0% }
+  100% { background-position: 300% }
+}
+
+/* ── LEFT: Student info ── */
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.footer-student-id {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--teal, #3dbfb0);
+  letter-spacing: 0.1em;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.footer-student-name {
+  font-size: 11px;
+  color: rgba(255,255,255,0.6);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.footer-class {
+  font-size: 10px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.footer-sep {
+  color: rgba(255,255,255,0.2);
+  font-size: 12px;
+}
+
+/* ── CENTER: Brand ── */
+.footer-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.footer-brand-box {
+  width: 20px;
+  height: 20px;
+  background: var(--teal, #3dbfb0);
+  color: #fff;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.85rem;
+  display: grid;
+  place-items: center;
+  clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px));
+  flex-shrink: 0;
+}
+
+.footer-brand-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.7);
+}
+
+.footer-copy {
+  font-size: 9px;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── RIGHT: Links ── */
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.footer-link {
+  font-size: 10px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.footer-link:hover {
+  color: var(--teal, #3dbfb0);
+}
+
+/* ── RIGHT: Welcome / Login (mirrors narbar) ── */
+.welcome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.user-icon {
+  width: 20px;
+  height: 20px;
+  filter: brightness(0) invert(1);
+  opacity: 0.75;
+}
+
+.welcome-text {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.welcome-text strong {
+  font-weight: 600;
+  color: var(--teal, #3dbfb0);
+}
+
+.btn-logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 5px 100%, 0 calc(100% - 5px));
+}
+
+.btn-logout:hover {
+  background: var(--coral, #f4845f);
+  border-color: var(--coral, #f4845f);
+}
+
+.logout-icon {
+  width: 11px;
+  height: 11px;
+  filter: brightness(0) invert(1);
+}
+
+.btn-login {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--teal, #3dbfb0);
+  color: #fff;
+  border: none;
+  padding: 5px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 5px 100%, 0 calc(100% - 5px));
+  text-decoration: none;
+}
+
+.btn-login:hover {
+  background: var(--teal-dark, #2a9d8f);
+  transform: translateY(-1px);
+}

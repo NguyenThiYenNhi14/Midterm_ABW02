@@ -1,0 +1,152 @@
+<div class="cl-auth-wrapper">
+
+  <!-- BG DECO -->
+  <div class="cl-bg-deco">
+    <div class="deco-circle c1"></div>
+    <div class="deco-circle c2"></div>
+    <div class="deco-circle c3"></div>
+  </div>
+
+  <!-- CARD -->
+  <div class="cl-auth-card">
+
+    <!-- LOGO -->
+    <div class="cl-logo">
+      <div class="cl-logo-box">S</div>
+      <div class="cl-logo-text">
+        MY STORE
+        <em>{{ activeTab === 'login' ? 'WELCOME BACK' : 'CREATE ACCOUNT' }}</em>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="cl-tabs">
+      <button class="cl-tab" [class.active]="activeTab === 'login'"
+              (click)="switchTab('login')">SIGN IN</button>
+      <button class="cl-tab" [class.active]="activeTab === 'register'"
+              (click)="switchTab('register')">REGISTER</button>
+    </div>
+
+    <!-- ALERT -->
+    <div class="cl-alert cl-alert-error"   *ngIf="error">
+      <img src="https://api.iconify.design/lucide/alert-circle.svg?color=%23cc0000" width="13" height="13" alt="">
+      {{ error }}
+    </div>
+    <div class="cl-alert cl-alert-success" *ngIf="successMsg">
+      <img src="https://api.iconify.design/lucide/check-circle.svg?color=%232a9d8f" width="13" height="13" alt="">
+      {{ successMsg }}
+    </div>
+
+    <!-- ═══════════════ LOGIN FORM ═══════════════ -->
+    <div class="cl-form" *ngIf="activeTab === 'login'">
+
+      <div class="cl-field">
+        <label>Email Address</label>
+        <input type="email" [(ngModel)]="email" placeholder="your@email.com" />
+      </div>
+
+      <div class="cl-field">
+        <label>Password</label>
+        <div class="cl-pw-wrap">
+          <input [type]="showPassword ? 'text' : 'password'"
+                 [(ngModel)]="password" placeholder="••••••••" />
+          <button class="cl-pw-toggle" (click)="showPassword = !showPassword" type="button">
+            <img [src]="showPassword
+              ? 'https://api.iconify.design/lucide/eye-off.svg?color=%23aaaaaa'
+              : 'https://api.iconify.design/lucide/eye.svg?color=%23aaaaaa'"
+              width="16" height="16" alt="toggle" />
+          </button>
+        </div>
+      </div>
+
+      <button class="cl-btn" (click)="login()" [disabled]="loading">
+        <img src="https://api.iconify.design/lucide/log-in.svg?color=%23fff" width="14" height="14" alt="">
+        {{ loading ? 'SIGNING IN...' : 'SIGN IN' }}
+      </button>
+
+      <div class="cl-switch-note">
+        Don't have an account?
+        <button class="cl-link" (click)="switchTab('register')">Register here</button>
+      </div>
+
+    </div>
+
+    <!-- ═══════════════ REGISTER FORM ═══════════════ -->
+    <div class="cl-form" *ngIf="activeTab === 'register'">
+
+      <div class="cl-field-row">
+        <div class="cl-field">
+          <label>Full Name <span class="required">*</span></label>
+          <input type="text" [(ngModel)]="reg.name" placeholder="Your full name" />
+        </div>
+        <div class="cl-field">
+          <label>Phone</label>
+          <input type="tel" [(ngModel)]="reg.phone" placeholder="0123 456 789" />
+        </div>
+      </div>
+
+      <div class="cl-field">
+        <label>Email Address <span class="required">*</span></label>
+        <input type="email" [(ngModel)]="reg.email" placeholder="your@email.com" />
+      </div>
+
+      <div class="cl-field">
+        <label>Address</label>
+        <input type="text" [(ngModel)]="reg.address" placeholder="Street, City..." />
+      </div>
+
+      <div class="cl-field">
+        <label>Password <span class="required">*</span></label>
+        <div class="cl-pw-wrap">
+          <input [type]="showRegPassword ? 'text' : 'password'"
+                 [(ngModel)]="reg.password" placeholder="Min. 6 characters" />
+          <button class="cl-pw-toggle" (click)="showRegPassword = !showRegPassword" type="button">
+            <img [src]="showRegPassword
+              ? 'https://api.iconify.design/lucide/eye-off.svg?color=%23aaaaaa'
+              : 'https://api.iconify.design/lucide/eye.svg?color=%23aaaaaa'"
+              width="16" height="16" alt="toggle" />
+          </button>
+        </div>
+      </div>
+
+      <div class="cl-field">
+        <label>Confirm Password <span class="required">*</span></label>
+        <div class="cl-pw-wrap">
+          <input [type]="showRegPassword ? 'text' : 'password'"
+                 [(ngModel)]="reg.confirmPassword" placeholder="Re-enter password"
+                 [class.input-mismatch]="reg.confirmPassword && reg.password !== reg.confirmPassword" />
+          <span class="match-icon" *ngIf="reg.confirmPassword">
+            <img *ngIf="reg.password === reg.confirmPassword"
+                 src="https://api.iconify.design/lucide/check.svg?color=%232a9d8f" width="14" height="14" alt="">
+            <img *ngIf="reg.password !== reg.confirmPassword"
+                 src="https://api.iconify.design/lucide/x.svg?color=%23f4845f" width="14" height="14" alt="">
+          </span>
+        </div>
+      </div>
+
+      <button class="cl-btn cl-btn-register" (click)="register()" [disabled]="loading">
+        <img src="https://api.iconify.design/lucide/user-plus.svg?color=%23fff" width="14" height="14" alt="">
+        {{ loading ? 'CREATING ACCOUNT...' : 'CREATE ACCOUNT' }}
+      </button>
+
+      <div class="cl-switch-note">
+        Already have an account?
+        <button class="cl-link" (click)="switchTab('login')">Sign in here</button>
+      </div>
+
+    </div>
+
+    <!-- HINT (chỉ hiện ở tab login) -->
+    <div class="cl-hint" *ngIf="activeTab === 'login'">
+      <div class="hint-row">
+        <img src="https://api.iconify.design/lucide/shield-check.svg?color=%233dbfb0" width="13" height="13" />
+        <span><strong>Employee:</strong> alice&#64;store.com / admin123</span>
+      </div>
+      <div class="hint-row">
+        <img src="https://api.iconify.design/lucide/user.svg?color=%23f4845f" width="13" height="13" />
+        <span><strong>Customer:</strong> nhinty234111e&#64;st.uel.edu.vn / nhi123</span>
+      </div>
+    </div>
+
+  </div>
+</div>

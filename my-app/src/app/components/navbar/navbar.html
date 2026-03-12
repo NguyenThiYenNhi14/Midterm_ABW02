@@ -1,0 +1,45 @@
+<nav class="navbar">
+
+  <!-- BRAND (trái) -->
+  <div class="brand">
+    <div class="brand-logo-box">S</div>
+    <div class="brand-text">
+      <span class="brand-name">MY STORE</span>
+      <span class="brand-tagline">ONLINE SHOP</span>
+    </div>
+  </div>
+
+  <!-- NAV LINKS (giữa - tuyệt đối) -->
+  <ul class="nav-links">
+    <li>
+      <a routerLink="/products" routerLinkActive="active">
+        <img src="https://api.iconify.design/lucide/package.svg?color=%23ffffff" width="14" height="14" alt="" class="nav-icon" />
+        Products
+      </a>
+    </li>
+
+    <li class="dropdown" (mouseleave)="closeDropdown()">
+      <a (mouseenter)="toggleOrderDropdown()" class="dropdown-toggle" [class.active]="orderDropdownOpen">
+        <img src="https://api.iconify.design/lucide/shopping-bag.svg?color=%23ffffff" width="14" height="14" alt="" class="nav-icon" />
+        Order
+        <span class="badge" *ngIf="orderCount > 0">{{ orderCount }}</span>
+        <img src="https://api.iconify.design/lucide/chevron-down.svg?color=%23ffffff" alt="▾" class="arrow-icon"
+             [style.transform]="orderDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)'" />
+      </a>
+      <ul class="dropdown-menu" *ngIf="orderDropdownOpen" (mouseenter)="keepOpen()">
+        <li>
+          <a routerLink="/order" routerLinkActive="active" (click)="closeDropdown()">
+            <img src="https://api.iconify.design/lucide/clipboard-list.svg?color=%233dbfb0" alt="" class="menu-icon" />
+            Current Order
+          </a>
+        </li>
+        <li *ngIf="auth.isEmployee()">
+          <a routerLink="/revenue" routerLinkActive="active" (click)="closeDropdown()">
+            <img src="https://api.iconify.design/lucide/bar-chart-2.svg?color=%233dbfb0" alt="" class="menu-icon" />
+            Revenue Statistics
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>

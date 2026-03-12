@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --teal:      #3dbfb0;
+  --teal-dark: #2a9d8f;
+  --coral:     #f4845f;
+  --pink:      #f7b2bd;
+  --mint:      #a8e6cf;
+  --bg:        #f5f0eb;
+  --white:     #ffffff;
+  --dark:      #1a1a1a;
+  --text:      #444444;
+  --muted:     #aaaaaa;
+  --border:    #e8e8e8;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 2px;
+  color: var(--dark);
+}
+
+a { text-decoration: none; color: inherit; }
+button { font-family: 'DM Sans', sans-serif; cursor: pointer; }
+input, select, textarea { font-family: 'DM Sans', sans-serif; }

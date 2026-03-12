@@ -1,0 +1,44 @@
+<div class="marquee-container" #container>
+  <div class="marquee-track" #track>
+
+    <div class="dev-card">
+      <div class="photo-wrap">
+        <div class="photo-frame">
+          <img *ngIf="photoUrl" [src]="photoUrl" alt="Yen Nhi" class="photo-img" />
+          <div *ngIf="!photoUrl" class="photo-placeholder">
+            <img src="https://api.iconify.design/lucide/user-round.svg?color=%233dbfb0" width="40" height="40" alt="">
+          </div>
+        </div>
+        <label class="upload-btn" for="photoInput">
+          <img src="https://api.iconify.design/lucide/camera.svg?color=%23ffffff" width="12" height="12" alt="">
+          Upload
+        </label>
+        <input id="photoInput" type="file" accept="image/*" (change)="onPhotoChange($event)" hidden>
+      </div>
+
+      <div class="dev-name">NGUYEN THI<br><em>YEN NHI</em></div>
+      <div class="dev-deco-line"></div>
+
+      <div class="info-list">
+        <div class="info-row">
+          <img src="https://api.iconify.design/lucide/circle.svg?color=%233dbfb0" width="12" height="12" alt="">
+          <span class="info-label">ID</span>
+          <span class="info-val">K234111409</span>
+        </div>
+        <div class="info-divider"></div>
+        <div class="info-row">
+          <img src="https://api.iconify.design/lucide/users.svg?color=%233dbfb0" width="12" height="12" alt="">
+          <span class="info-label">CLASS</span>
+          <span class="info-val">K234111E</span>
+        </div>
+        <div class="info-divider"></div>
+        <div class="info-row">
+          <img src="https://api.iconify.design/lucide/graduation-cap.svg?color=%233dbfb0" width="12" height="12" alt="">
+          <span class="info-label">FACULTY</span>
+          <span class="info-val">Info Systems</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,25 @@
+<!-- LAYOUT: C (top navbar) | D+A (middle) | B (footer navbar) -->
+<div class="app-layout">
+
+  <!-- ── PART C: Top Navbar ── -->
+  <app-navbar class="app-navbar"></app-navbar>
+
+  <!-- ── MIDDLE ROW: D + A ── -->
+  <div class="app-body">
+
+    <!-- PART D: Router outlet (main content) -->
+    <main class="part-d">
+      <router-outlet></router-outlet>
+    </main>
+
+    <!-- PART A: Marquee sidebar (right) -->
+    <aside class="part-a">
+      <app-marquee></app-marquee>
+    </aside>
+
+  </div>
+
+  <!-- ── PART B: Footer Navbar ── -->
+  <app-narbar1 class="app-narbar1"></app-narbar1>
+
+</div>
